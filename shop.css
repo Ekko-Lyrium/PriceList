@@ -1,0 +1,29 @@
+/* shop.css - shared by index.html, pay.html and lyrium-calendar.html.
+   Edit it here once and every page that links it changes. Page-only styles stay inside each html. */
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Lora,Georgia,serif;color:#3A1F0D;background:#04061A;min-height:100vh}
+h1,h2,h3,h4,button,.cz{font-family:Cinzel,Georgia,serif}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(#04061A,#0C1A46 62%,#1A2B66)}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+#moon{position:absolute;top:6%;right:10%;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFBE6,#E8DCA8);box-shadow:0 0 40px 14px #F3E8B0aa}
+#castle{position:absolute;left:0;bottom:56px;width:100%;height:300px}
+#ground{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(#F4F8FF,#B9CBE8);border-top:3px solid #fff;box-shadow:0 -6px 18px #cfe0ff88}
+.walker{position:absolute;left:0;bottom:16px;text-align:center;animation:goR var(--d) linear var(--dl) infinite}
+.walker.L{animation-name:goL}
+.walker.L svg{transform:scaleX(-1)}
+.fig{animation:bob var(--b) ease-in-out infinite alternate}
+.fig svg{display:block}
+.nm{display:block;font:600 11px Cinzel,Georgia,serif;color:#FFE9A8;text-shadow:0 1px 3px #000,0 0 4px #000;margin-bottom:2px}
+@keyframes goR{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 120px))}}
+@keyframes goL{from{transform:translateX(calc(100vw + 120px))}to{transform:translateX(-120px)}}
+@keyframes bob{to{transform:translateY(-4px) rotate(1.5deg)}}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall var(--t) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh)}}
+.lt{animation:lt 1.4s ease-in-out infinite alternate}
+@keyframes lt{from{opacity:1}to{opacity:.25}}
+.btn:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 #3A0508}

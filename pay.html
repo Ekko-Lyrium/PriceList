@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<script>
+/* PRIVATE PAGE: only opens with the link made by Staff Panel > Pay link. Anything else shows the 404 scroll. Keep LINK_KEY the same in staff.html. */
+(function(){var LINK_KEY='lq7Kx9mR2vTa',q=new URLSearchParams(location.search);
+ if(q.get('k')!==LINK_KEY||!(+q.get('amount')>0)){window.__BLOCK=1;
+  document.write('<style>.paper>*:not(#e404){display:none!important}#e404{text-align:center;padding:6px 6px 10px}'
+   +'#e404 .n4{font:700 clamp(4.5rem,22vw,9rem)/1 "Cinzel Decorative",Cinzel,Georgia,serif;margin:8px 0 0;letter-spacing:6px;background:linear-gradient(#fff0bd,#f0b640 55%,#a8660f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2e1500) drop-shadow(0 0 16px rgba(232,160,50,.45))}'
+   +'#e404 .sub{margin:6px auto 22px}#e404 .acts{justify-content:center}#e404 .acts .btn{flex:0 1 220px}</style>');
+  document.addEventListener('DOMContentLoaded',function(){document.title='404 Not Found';
+   var d=document.createElement('div');d.id='e404';
+   d.innerHTML='<div class="lvl">ERROR</div><div class="n4">404</div><p class="sub">Hail, traveler! This scroll has vanished into the snow... the page you seek cannot be found.</p><div class="acts"><a class="btn gold" href="index.html">Back to the Shop</a></div>';
+   document.querySelector('.paper').append(d)});
+ }})();
+</script>
+<title>Lyrium AQ — Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700;800&family=Lora:wght@400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shop.css?v=1">
+<script>document.documentElement.classList.add("lyr-wait")</script><style>html.lyr-wait body{visibility:hidden}</style>
+<link rel="stylesheet" href="order.css?v=1">
+<style>
+.rod{height:24px;margin:0 -12px;border-radius:12px;background:linear-gradient(#9A6A35,#4A2A12,#7A4D22);box-shadow:0 4px 10px #0008}
+.paper{background:linear-gradient(#F6E8C0,#E6CF98 70%,#C7A463);border-left:6px solid #A47D3E;border-right:6px solid #A47D3E;box-shadow:inset 0 0 50px #8A5F2A66;padding:22px 16px 26px;overflow:hidden}
+.sub{text-align:center;margin:0 0 14px;font-size:.95rem}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+
+/* ---------- BUTTONS ---------- */
+.btn{background:linear-gradient(#941b0c,#9d0208);border:2px solid #efa702;color:#FFF3D0;box-shadow:0 3px 0 #3A0508;border-radius:10px;padding:9px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:.15s;text-decoration:none;display:inline-block;text-align:center}
+.pill{background:#FFF8E1;border:2px solid #8B5A2B;color:#3A1F0D;border-radius:4px;padding:8px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:.15s}
+.dot{width:14px;height:14px;padding:0;border-radius:3px}
+.dc{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- PANELS & CARDS ---------- */
+.panel{display:none}
+.card{width:min(100%,280px);display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:linear-gradient(#FCF3D8,#EFDCAA);border:2px solid #6E0B10;box-shadow:inset 0 0 0 3px #E0B04A,0 4px 10px #0003;text-align:center}
+.php{font-size:.62em;font-weight:400}
+.rl{margin:2px 0 8px;font:600 .85rem Lora,Georgia,serif;opacity:.85}
+.price{color:#B3171C;font:800 1.15rem Cinzel,Georgia,serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weight:600}
+.prev{font-size:.78rem;opacity:.75;font-style:italic}
+
+/* ---------- TIERS (horizontal buttons) ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+
+/* ---------- OVERLAY ---------- */
+.ov{position:fixed;inset:0;z-index:60;background:#05081Acc;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px}
+.ov[hidden]{display:none}
+.dlg{width:min(100%,760px);max-height:94vh;overflow:auto;background:linear-gradient(#F6E8C0,#E6CF98 70%,#C7A463);border:4px solid #A47D3E;border-radius:14px;padding:16px;box-shadow:0 10px 40px #000a}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec{margin-top:14px}
+.xm{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#2E8B3D;color:#fff;font:600 .68rem Cinzel,Georgia,serif;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rthumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rt{position:relative;width:72px;height:72px;border:2px solid #8B5A2B;border-radius:8px;background:#E6CF98 center/cover no-repeat}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:10px}
+.ch{background:#FFF8E1;border:2px solid #8B5A2B;color:#3A1F0D;border-radius:10px;padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;transition:.15s}
+.av{width:36px;height:36px;border-radius:50%;background:#0003 center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;font:700 15px Cinzel,Georgia,serif;border:2px solid #fff9;margin-bottom:2px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #8B5A2B88}
+.rm{background:#f3f3f3;border:2px solid #9a9a9a;color:#555;border-radius:8px;padding:3px 9px;font-size:.75rem;cursor:pointer;margin-top:4px}
+.tot{text-align:right;font:800 1.2rem Cinzel,Georgia,serif;margin-top:8px;color:#6E0B10}
+.dsc{text-align:right;font:600 .9rem Cinzel,Georgia,serif;color:#2E8B3D;margin-top:8px}
+.dsc[hidden]{display:none}
+.how{margin-top:12px;padding:10px 12px;border-radius:10px;background:#6E0B10;color:#FFF3D0;font:600 .82rem Cinzel,Georgia,serif;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dis{background:#5865F2;border-color:#3b45b8;box-shadow:0 3px 0 #2a3290;color:#fff}
+.gold{background:linear-gradient(#F6CF5B,#C99213);border-color:#8a610a;box-shadow:0 3px 0 #6b4a06;color:#3A1F0D}
+.note{font-size:.82rem;margin:10px 0 0}
+
+/* ---------- COLOR PALETTE PICKER ---------- */
+.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#FFF8E1;border:2px solid #8B5A2B;border-radius:999px;padding:3px 10px 3px 4px;font:600 .72rem Cinzel,Georgia,serif;color:#3A1F0D;cursor:pointer;transition:.15s}
+@supports not selector(::-webkit-scrollbar){#pv{scrollbar-width:thin;scrollbar-color:#B3171C #E6CF98}}
+
+@media(max-width:480px){
+ #ib{width:34px;height:34px;top:6px;right:6px}
+ #cal{width:34px;height:34px;padding:0;justify-content:center;top:6px;left:6px}
+ #cal span{display:none}
+ .paper h1{padding:0 44px}
+ main{padding:10px 6px 120px}
+ h1{font-size:1.25rem}
+ .pill{padding:7px 12px;font-size:.82rem}
+ .tiers .pill{padding:8px 4px}
+ .btn{padding:9px 12px}
+ #vo{right:8px;bottom:8px;padding:10px 14px;font-size:.9rem}
+ .ov{padding:0}
+ .dlg{max-height:100vh;height:100%;border-radius:0;border-width:0;padding:12px}
+ .opts{grid-template-columns:1fr 1fr}
+ .acts .btn{flex:1 1 100%}
+ .line{flex-direction:column}
+ .walker svg{width:34px;height:66px}
+}
+@media(max-width:640px){
+ #tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 8px}
+ #tabs .pill{flex:0 0 auto}
+ .opts{grid-template-columns:1fr}
+ #vo{right:10px;bottom:10px;padding:10px 14px}
+ .ov{padding:0;align-items:flex-end}
+ .dlg{max-height:96vh;border-radius:14px 14px 0 0}
+ .acts .btn{flex:1 1 100%}
+ main{padding:12px 8px 120px}
+ .two{grid-template-columns:1fr}
+ .choices{grid-template-columns:1fr 1fr}
+ .card,.card.wide{width:100%}
+ .paper{padding:16px 10px 22px}
+}
+/* MOBILE: static snowflakes (not animated), no boost smoke */
+@media(max-width:640px){
+ .flake{animation:none;top:var(--y,50%)}
+ .smoke{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .walker{left:var(--x)}
+ .flake{display:none}
+}
+
+/* ---------- THEMED SCROLLBAR (View Order lang) ---------- */
+.dlg::-webkit-scrollbar{width:14px}
+.dlg::-webkit-scrollbar-track{background:#E6CF98;border-left:2px solid #A47D3E;border-radius:10px}
+.dlg::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#B3171C,#7d0a10);border:2px solid #efa702;border-radius:10px;box-shadow:inset 0 0 4px #0006}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar){
+  .dlg{scrollbar-width:thin;scrollbar-color:#B3171C #E6CF98}
+}
+
+/* ---------- BOOST SMOKE (one-shot burst only, never stays) ---------- */
+.paper{position:relative;z-index:0}
+.card{position:relative}
+.smoke{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:12px}
+.smoke span{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 70%);
+  filter:blur(2px);opacity:0;animation:puff var(--t) ease-out var(--dl) 1 both}
+@media(prefers-reduced-motion:reduce){.smoke{display:none}}
+
+/* ---------- AKAME (roams behind the main card; cheers on add / boost, sad on remove) ---------- */
+.scroll{position:relative}
+main{padding-top:110px;overflow-x:clip}
+#ak{position:absolute;left:0;top:0;width:0;height:0;z-index:-1;pointer-events:none}
+#akR{position:absolute;width:110px;height:245px;left:-55px;top:-122px;visibility:hidden;transform:rotate(var(--r,0deg)) translateY(var(--s,0px));transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+#akR svg,#akR img{display:block;width:100%;height:100%;animation:akIdle 1.2s ease-in-out infinite;transform-origin:50% 100%}
+/* bubble + hearts live in front of everything (not hidden behind the card) */
+#akF{position:fixed;left:0;top:0;width:0;height:0;z-index:71;pointer-events:none}
+@media(max-width:640px){
+ #akR{width:76px;height:169px;left:-38px;top:-84px}
+ #akF .bub{font-size:.7rem}
+}
+input[type=number]{width:100%;font:inherit;font-size:.85rem;padding:7px 8px;background:#FFF8E1;border:2px solid #8B5A2B;border-radius:8px;color:#3A1F0D}
+#rpv{background:linear-gradient(#FCF3D8,#EFDCAA);color:#3A1F0D;border-radius:10px;padding:12px 14px;font:400 .9rem/1.45 Lora,Georgia,serif;max-height:320px;overflow:auto;word-break:break-word;border:2px solid #6E0B10;box-shadow:inset 0 0 0 3px #E0B04A}
+#rpv .cb{background:#E6CF98;border:1px solid #8B5A2B;border-radius:6px;padding:6px 8px;margin:3px 0;font:.82rem/1.4 "Courier New",Consolas,monospace;white-space:pre-wrap;color:#3A1F0D}
+#rpv .h2{font:800 1.3rem Cinzel,Georgia,serif;color:#6E0B10;margin:6px 0 2px}
+#rpv .dotc{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-1px;border:1px solid #3A1F0D}
+#rpv .em{background:#E0B04A;color:#6E0B10;border-radius:4px;padding:0 5px;font-size:.78rem;font-weight:600}
+#rpv::-webkit-scrollbar{width:14px}
+@supports not selector(::-webkit-scrollbar){#rpv{scrollbar-width:thin;scrollbar-color:#B3171C #E6CF98}}
+body{color:var(--tx)}
+button,.btn,.pill,.ch{font-family:Lato,system-ui,Segoe UI,sans-serif;font-weight:700;letter-spacing:.3px}
+.paper,.dlg,#toast{font-family:Lato,system-ui,Segoe UI,sans-serif}
+.rod{display:none}
+
+/* ---- main panel: dark glass + ornate gold frame + corner flourishes ---- */
+.paper{border:5px solid transparent;border-radius:16px;padding:22px 16px 28px;color:var(--tx);overflow:visible;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") left top/64px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%2864 0%29 scale%28-1 1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") right top/64px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%280 64%29 scale%281 -1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") left bottom/64px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%2864 64%29 scale%28-1 -1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") right bottom/64px no-repeat padding-box,
+  linear-gradient(#1d1d20,#0b0b0d) padding-box,var(--goldg) border-box;
+ box-shadow:0 0 0 2px #000,0 14px 34px rgba(0,0,0,.75),inset 0 0 40px rgba(0,0,0,.8)}
+.paper h1{font-family:'Cinzel Decorative',Cinzel,Georgia,serif;font-weight:700;letter-spacing:1px;margin:4px 0 6px;padding-bottom:12px;position:relative;
+ background:linear-gradient(#fff0bd,#f0b640 55%,#a8660f);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 0 #2e1500) drop-shadow(0 0 8px rgba(232,160,50,.35))}
+
+/* NPC name plate + speech bubble + quick guide */
+.lvl{display:table;margin:10px auto 0;padding:4px 24px;border:2px solid var(--g2);border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(#34343a,#0e0e10);
+ color:var(--g1);font:800 .78rem Cinzel,Georgia,serif;letter-spacing:2px;text-shadow:0 1px 2px #000}
+.sub{position:relative;max-width:640px;margin:0 auto 18px;padding:12px 20px;border-radius:18px;background:#f4f4f2;color:#1d1d1d;font:600 .95rem Lato,system-ui,sans-serif;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.sub::after{content:'';position:absolute;left:36px;bottom:-13px;border-style:solid;border-width:14px 12px 0 0;border-color:#f4f4f2 transparent transparent transparent}
+.guide{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+.guide span{display:inline-flex;align-items:center;padding:4px 14px 4px 4px;border:1px solid var(--ln);border-radius:6px;background:linear-gradient(#2d2d31,#141416);font:700 .78rem Lato,system-ui,sans-serif;color:var(--tx)}
+.guide b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:8px;border-radius:50%;border:2px solid var(--g2);
+ background:radial-gradient(circle,#2a2a2e,#0c0c0e);color:var(--g1);font:800 .7rem Cinzel,serif}
+.pill{background:linear-gradient(#3b3b40,#1c1c1f 50%,#111113 52%,#1f1f23);border:2px solid #56565c;border-radius:6px;color:var(--tx);font-size:.85rem;
+ box-shadow:0 2px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16)}
+.dot{width:14px;height:14px;padding:0;border-radius:50%}
+
+
+/* ---- red glossy buttons with gold border ---- */
+.btn{padding:10px 18px;border-radius:5px;font-size:.92rem;letter-spacing:.4px}
+.btn:active:not(:disabled){box-shadow:0 0 0 1px #3b0a05,inset 0 2px 4px rgba(0,0,0,.5)!important}
+#prev,#next{background:linear-gradient(#3b3b40,#1b1b1e 50%,#101012 52%,#202024)!important;border-color:#a88c4a!important}
+.dis{background:linear-gradient(#7983f5,#4752c4);border:2px solid var(--g2);box-shadow:0 0 0 1px #14183a,0 3px 6px rgba(0,0,0,.6)}
+.gold{background:linear-gradient(#ffe48a,#e3a91f 50%,#c78a0f 52%,#e8b02a);border:2px solid #fff1bd;color:#2a1700;box-shadow:0 0 0 1px #5a3d08,0 3px 6px rgba(0,0,0,.6)}
+#vo{padding:12px 20px}
+#cnt{background:linear-gradient(#34343a,#0e0e10);color:var(--g1);border:2px solid var(--g2);min-width:28px}
+/* round red close button */
+#cl,#lgX,#rvX{width:42px;height:42px;padding:0;border-radius:50%;font-size:0;flex:0 0 42px;
+ background:radial-gradient(circle at 35% 30%,#ff7a62,#c4160e 55%,#7c0707);border:3px solid var(--g2);box-shadow:0 0 0 2px #3b0a05,0 3px 6px #000}
+
+/* ---- item cards = dark glossy list rows ---- */
+.card{border:1px solid var(--ln);border-radius:8px;color:var(--tx);background:linear-gradient(#2e2e32 0%,#1b1b1e 50%,#101012 52%,#18181b 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 5px 12px rgba(0,0,0,.65);transition:border-color .15s,box-shadow .15s}
+.card h3{color:var(--gt);font:700 1.05rem Cinzel,Georgia,serif;text-shadow:0 1px 2px #000}
+.price{align-self:center;padding:2px 18px;border:1px solid var(--g2);border-radius:999px;background:#08080a;color:#ffd96e;box-shadow:inset 0 2px 5px rgba(0,0,0,.8)}
+.card ul{color:#cfcfd2}
+.fld i,.fld span{color:var(--tx)}
+input[type=text],input[type=number],input[type=email],input[type=password],select,textarea,
+#lg input[type=email],#lg input[type=password]{background:#0b0b0d;color:var(--tx);border:1px solid #5a5a60;border-radius:6px;box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
+::placeholder{color:#8b8b90}
+input[type=checkbox]{accent-color:#e8402c;width:20px;height:20px}
+
+/* ---- order window ---- */
+.dlg{border:5px solid transparent;border-radius:16px;color:var(--tx);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") left top/52px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%2864 0%29 scale%28-1 1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") right top/52px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%280 64%29 scale%281 -1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") left bottom/52px no-repeat padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23d9a441'/%3E%3Cstop offset='1' stop-color='%238a5a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate%2864 64%29 scale%28-1 -1%29' fill='none' stroke='url%28%23g%29' stroke-linecap='round'%3E%3Cpath d='M3 62 V30 C3 14 14 3 30 3 H62' stroke-width='3.5'/%3E%3Cpath d='M11 54 V34 C11 21 21 11 34 11 H54' stroke-width='1.8'/%3E%3Cpath d='M3 44 C14 44 20 36 20 26 M44 3 C44 14 36 20 26 20' stroke-width='2'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23d2281c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") right bottom/52px no-repeat padding-box,
+  linear-gradient(#1d1d20,#0b0b0d) padding-box,var(--goldg) border-box;box-shadow:0 0 0 2px #000,0 14px 40px rgba(0,0,0,.8)}
+.dh h2,#nt h2{font-family:'Cinzel Decorative',Cinzel,serif;font-weight:700;background:linear-gradient(#fff0bd,#f0b640 55%,#a8660f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2e1500)}
+.sec h4{color:var(--gt);font-family:Cinzel,serif;text-shadow:0 1px 2px #000}
+.line{border-bottom:1px solid #3a3a3e}
+.line .lp,.tot{color:#ffd96e}
+.tot{text-shadow:0 1px 2px #000}
+.rm{background:linear-gradient(#3b3b40,#1b1b1e);border:1px solid #6a6a70;color:#ddd}
+.ch{background:linear-gradient(#3b3b40,#1c1c1f 50%,#111113 52%,#1f1f23);border:2px solid #56565c;color:var(--tx)}
+.ch .lk{color:#ff8a7a}
+.xm{border:1px solid #fff1bd}
+.rt{background-color:#0b0b0d;border-color:#5a5a60}
+.rt button{background:#2a2a2e;color:#fff;border-color:#8a8a90}
+.chip{background:linear-gradient(#3b3b40,#1b1b1e);border:1px solid #6a6a70;color:var(--tx)}
+.how{background:linear-gradient(#34343a,#121214);border:1px solid var(--g2);color:var(--tx);font-family:Lato,sans-serif;font-weight:700}
+.how b{color:#ffd96e}
+.note{color:#cfcfd2}
+#pv,#rpv{background:#2b2d31;color:#dbdee1;border:1px solid #1e1f22;box-shadow:inset 0 0 0 1px #3f4147}
+#pv .cb,#rpv .cb{background:#1e1f22;border:1px solid #111214;color:#dbdee1}
+#pv .h2,#rpv .h2{color:#fff}
+#pv .em,#rpv .em{background:#3c4270;color:#c9cdfb}
+#pv::-webkit-scrollbar-track,#rpv::-webkit-scrollbar-track,.dlg::-webkit-scrollbar-track{background:#0b0b0d;border-left:1px solid #3a3a3e}
+#pv::-webkit-scrollbar-thumb,#rpv::-webkit-scrollbar-thumb,.dlg::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#e8402c,#8e0a08);border:2px solid var(--g2)}
+/* the IMPORTANT NOTE popup reads like an NPC speech bubble */
+#nt p{color:#1d1d1d;background:#f4f4f2;border-radius:14px;padding:10px 14px}
+#nt .short{background:linear-gradient(#c4160e,#8e0a08);color:#fff;border:2px solid var(--g2)}
+#nt .short b{color:#ffe48a}
+#toast{background:linear-gradient(#f04a35,#8e0a08);border:2px solid var(--g2);box-shadow:0 5px 14px rgba(0,0,0,.7)}
+#toast.ok{background:linear-gradient(#4cae4c,#1f6a2c)}
+
+/* ---- v2 tweaks ---- */
+.sub{margin-top:14px}
+/* price: plain gold text, no oval */
+.price{border:0;background:none;box-shadow:none;padding:0;color:#ffd96e;text-shadow:0 1px 2px #000}
+#staff .ch{padding:6px 2px;gap:1px}
+#staff .av{width:28px;height:28px;font-size:.8rem;margin-bottom:0}
+/* bigger Player Name + Theme boxes */
+#pn,#th{padding:12px 14px;font-size:1.05rem;min-height:46px}
+/* list format preview: no inner scrollbar, grows to fit (order + reserve modals) */
+#pv,#rpv{max-height:none;overflow:visible}
+/* ---- v3 tweaks ---- */
+/* emoji codes (:ARMOR: :Gcash: ...) hidden in the preview only; they are still in the copied text */
+#pv .em,#rpv .em{display:none}
+@media(max-width:480px){
+ .dlg{border-width:0;border-radius:0}
+ .paper{padding:16px 10px 24px}
+ .sub{font-size:.85rem}
+}
+
+
+/* ---- payment page ---- */
+main{padding-top:30px}
+.scroll{max-width:620px}
+.paper h1{padding:0 8px}
+.pf{display:grid;gap:14px;margin-top:6px}
+.pf h4{margin:0 0 6px}
+.two{grid-template-columns:1fr 1fr}
+#pm{grid-template-columns:repeat(3,1fr)}
+.amt{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;border:1px solid var(--g2);border-radius:10px;background:#08080a}
+.amt b{font:800 1.4rem Cinzel,Georgia,serif;color:#ffd96e}
+.amt small{color:#cfcfd2}
+.box{border:1px solid var(--ln);border-radius:10px;padding:14px;background:linear-gradient(#2e2e32,#18181b);display:grid;gap:10px;text-align:center}
+.box .big{font:800 1.2rem Cinzel,Georgia,serif;color:#ffd96e;word-break:break-all}
+.box img.qr{width:min(100%,240px);border-radius:8px;margin:0 auto;border:3px solid #fff;background:#fff}
+.qrbox{width:min(100%,260px);aspect-ratio:1/1;margin:0 auto;border:2px dashed #8a8a90;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#0b0b0d;overflow:hidden;color:#cfcfd2;font:700 .95rem Lato,sans-serif;text-align:center;padding:8px}
+.qrbox img.qr{width:100%;height:100%;object-fit:contain;border:0;border-radius:8px;margin:0}
+.qrbox small{font-weight:400;color:#9a9aa0}
+.steps{margin:0;padding-left:20px;text-align:left;font-size:.9rem;color:#dcdce0}
+.rcv{width:100%;height:auto;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.stp{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.stp span{font:700 .72rem Lato,sans-serif;padding:3px 12px;border-radius:99px;border:1px solid #56565c;color:#9a9aa0}
+.stp span.on{border-color:#f1cf72;color:#fff;background:#2a230f}
+[hidden]{display:none!important}
+#pm .ch{justify-content:center;min-height:54px}
+#pm .ch .lk{font:700 .66rem Lato,system-ui,sans-serif;letter-spacing:.4px;color:#ff8a7a;text-transform:uppercase}
+#pm .ch:disabled{filter:none;opacity:.6;border-style:dashed;background:linear-gradient(#26262a,#141416)}
+#pm .ch:disabled b{color:#9a9aa0;text-decoration:line-through;text-decoration-color:#ff8a7a88}
+#offmsg:empty{display:none}
+#offmsg{padding:10px 14px;border:1px solid #ff8a7a66;border-radius:10px;background:#2a1212}
+@media(max-width:480px){.two{grid-template-columns:1fr}#pm{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+ <div id="moon"></div>
+ <svg id="castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+  <defs>
+   <g id="tr">
+    <rect x="-4" y="-8" width="8" height="10" fill="#5a3418"/>
+    <path d="M-26-6L0-52L26-6Z" fill="#14532d"/>
+    <path d="M-21-34L0-78L21-34Z" fill="#17692f"/>
+    <path d="M-15-62L0-100L15-62Z" fill="#1c7c37"/>
+    <path d="M-9-88L0-100L9-88Q0-84-9-88Z" fill="#fff"/>
+    <circle cx="0" cy="-104" r="4" fill="#FFD84A"/>
+    <circle class="lt" cx="-12" cy="-30" r="2.5" fill="#ff3b3b"/>
+    <circle class="lt" cx="10" cy="-44" r="2.5" fill="#ffd84a" style="animation-delay:.4s"/>
+    <circle class="lt" cx="-6" cy="-60" r="2.5" fill="#4aa8ff" style="animation-delay:.8s"/>
+    <circle class="lt" cx="6" cy="-76" r="2.5" fill="#ff3b3b" style="animation-delay:.2s"/>
+   </g>
+  </defs>
+  <path d="M0 300V190Q150 120 320 180T640 170T960 150T1200 180V300Z" fill="#C7D6F0"/>
+  <g fill="#070C26">
+   <rect x="780" y="120" width="160" height="180"/><path d="M768 120L860 48L952 120Z"/>
+   <rect x="700" y="165" width="64" height="135"/><path d="M690 165L732 96L774 165Z"/>
+   <rect x="956" y="150" width="64" height="150"/><path d="M946 150L988 82L1030 150Z"/>
+   <rect x="840" y="70" width="40" height="55"/><path d="M834 70L860 22L886 70Z"/>
+   <rect x="764" y="200" width="16" height="100"/><rect x="940" y="210" width="16" height="90"/>
+  </g>
+  <g fill="#fff">
+   <path d="M842 66L860 48L878 66Q860 72 842 66Z"/><path d="M720 112L732 96L744 112Q732 118 720 112Z"/>
+   <path d="M976 98L988 82L1000 98Q988 104 976 98Z"/><path d="M850 38L860 22L870 38Q860 44 850 38Z"/>
+   <rect x="780" y="117" width="160" height="5" rx="2.5"/>
+  </g>
+  <g fill="#FFCF5A"><rect x="852" y="82" width="8" height="14"/><rect x="800" y="150" width="9" height="16"/><rect x="900" y="150" width="9" height="16"/><rect x="848" y="200" width="12" height="20"/><rect x="726" y="195" width="8" height="14"/><rect x="982" y="185" width="8" height="14"/></g>
+  <g>
+   <circle class="lt" cx="792" cy="128" r="3" fill="#ff3b3b"/><circle class="lt" cx="809" cy="128" r="3" fill="#ffd84a" style="animation-delay:.3s"/>
+   <circle class="lt" cx="826" cy="128" r="3" fill="#4aa8ff" style="animation-delay:.6s"/><circle class="lt" cx="843" cy="128" r="3" fill="#3be07a" style="animation-delay:.9s"/>
+   <circle class="lt" cx="860" cy="128" r="3" fill="#ff3b3b"/><circle class="lt" cx="877" cy="128" r="3" fill="#ffd84a" style="animation-delay:.3s"/>
+   <circle class="lt" cx="894" cy="128" r="3" fill="#4aa8ff" style="animation-delay:.6s"/><circle class="lt" cx="911" cy="128" r="3" fill="#3be07a" style="animation-delay:.9s"/>
+   <circle class="lt" cx="928" cy="128" r="3" fill="#ff3b3b"/>
+   <circle class="lt" cx="708" cy="172" r="3" fill="#ffd84a"/><circle class="lt" cx="732" cy="172" r="3" fill="#ff3b3b" style="animation-delay:.5s"/><circle class="lt" cx="756" cy="172" r="3" fill="#4aa8ff" style="animation-delay:.2s"/>
+   <circle class="lt" cx="964" cy="157" r="3" fill="#3be07a"/><circle class="lt" cx="988" cy="157" r="3" fill="#ffd84a" style="animation-delay:.5s"/><circle class="lt" cx="1012" cy="157" r="3" fill="#ff3b3b" style="animation-delay:.2s"/>
+  </g>
+  <use href="#tr" transform="translate(630 296)"/>
+  <use href="#tr" transform="translate(1090 296)"/>
+  <use href="#tr" transform="translate(1160 296) scale(.8)"/>
+  <use href="#tr" transform="translate(170 296) scale(1.1)"/>
+  <use href="#tr" transform="translate(300 296) scale(.8)"/>
+  <use href="#tr" transform="translate(480 296) scale(.9)"/>
+ </svg>
+ <div id="ground"></div>
+ <div id="walkers"></div>
+</div>
+<main>
+ <div class="scroll"><div class="paper">
+  <h1>Lyrium AQ Payment</h1>
+  <p class="sub" id="sub">Fill in your details, pick how you want to pay, and we will send you straight to the payment.</p>
+  <div class="stp" id="stp"><span class="on">1 · Details</span><span>2 · Pay</span><span>3 · Receipt</span></div>
+
+  <!-- STEP 1 -->
+  <section class="pf" id="s1">
+   <div class="two" style="display:grid;gap:12px">
+    <div><h4>Player Name / IGN</h4><input type="text" id="nm" maxlength="40" placeholder="Your in-game name" autocomplete="off"></div>
+    <div><h4>Discord Name</h4><input type="text" id="dc" maxlength="40" placeholder="Your Discord name" autocomplete="off"></div>
+   </div>
+   <div class="two" style="display:grid;gap:12px">
+    <div><h4>Order / Ticket (optional)</h4><input type="text" id="rf" maxlength="60" placeholder="e.g. ticket number" autocomplete="off"></div>
+    <div><h4>Amount (USD)</h4><input type="number" id="am" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+   </div>
+   <div class="amt"><div><small>You pay</small><br><b id="tot">$0.00</b></div><div style="text-align:right"><small id="php">₱0</small><br><small id="rt"></small></div></div>
+   <div><h4>Pay with</h4><div class="choices" id="pm"></div></div>
+   <button class="btn gold" id="go" type="button">Continue to payment</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="pf" id="s2" hidden>
+   <div class="box" id="inst"></div>
+   <div><h4>Reference / transaction no. <span id="rq" style="color:#ff8a7a">*</span></h4><input type="text" id="tx" maxlength="60" placeholder="From your payment confirmation" autocomplete="off"></div>
+   <button class="btn gold" id="paid" type="button">I've paid · Get my receipt</button>
+   <button class="btn" id="back" type="button" style="background:linear-gradient(#3b3b40,#1b1b1e)!important;border-color:#a88c4a!important">← Back</button>
+   <p class="note">Only press the button after you really sent the payment. Staff will check it before your order continues.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="pf" id="s3" hidden>
+   <div id="rbox"></div>
+   <div class="acts">
+    <a class="btn gold" id="dl" download>Download receipt (PNG)</a>
+    <button class="btn" id="chk" type="button">Check payment status</button>
+   </div>
+   <p class="note">Keep this receipt and send it in your Discord ticket if staff ask for it. Status updates to PAID once staff confirm your payment.</p>
+   <div class="acts"><a class="btn dis" id="lDis" target="_blank" rel="noopener">Discord</a><a class="btn gold" id="lTik" target="_blank" rel="noopener">Open Support Ticket</a></div>
+  </section>
+ </div></div>
+</main>
+<div id="toast" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="auth.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+/* =====================================================================
+   EASY EDIT: put YOUR payment details here.
+   Link you share with clients:  pay.html
+   Optional prefill:  pay.html?amount=12.99&name=IGN&ref=ticket123  (amount from the link is locked)
+   ===================================================================== */
+const PAY_CFG={
+ PayPal:  {user:'YOUR_PAYPAL_ME_NAME'},                        // paypal.me/YOUR_PAYPAL_ME_NAME  -> opens PayPal with the amount already filled in
+ GCash:   {name:'YOUR NAME', number:'09XXXXXXXXX', qr:''},    // QR + details are set in Staff Panel > Payment QR (these are only the fallback)
+ MariBank:{name:'YOUR NAME', number:'XXXXXXXXXXXX', qr:''}
+};
+const FALLBACK_RATE=60;
+const LINKS={discord:'https://discord.gg/uMdP5fTcXE',ticket:'https://discord.com/channels/1554984704871104542/1554998718875574405',shop:'index.html'};
+const SB_URL='https://ayegdpqhtlldbsqjdmcf.supabase.co', SB_KEY='sb_publishable_L-JgodpPKAQoYyGrkbkimw_e1vhQ039';
+const WALK = [
+ {n:'Ekko',    g:'m',hair:'#3a2a6a',robe:'#7a4fb0'},
+ {n:'Sancty',  g:'m',hair:'#E8D79A',robe:'#3a6a3a',trim:'#C9A13A'},
+ {n:'Kaioken', g:'m',hair:'#1a1a1a',robe:'#B3262C',spike:1},
+ {n:'Frost',   g:'m',hair:'#CFE6FF',robe:'#5FA0D8',eye:'#2a7'},
+ {n:'Akame',   g:'f',hair:'#111',robe:'#1b1b22',eye:'#d22',trim:'#1b1b22',tie:1},
+ {n:'Gojo',    g:'m',hair:'#F4F8FF',robe:'#14182b',trim:'#14182b',blind:1,spike:1,collar:1},
+ {n:'Pain',    g:'m',hair:'#E8742A',robe:'#15121c',trim:'#15121c',eye:'#9a7bd1',spike:1,cloud:1,collar:1,pierce:1},
+ {g:'m',hair:'#5a3a1a',robe:'#3a6a3a'},
+ {g:'f',hair:'#8a3a1a',robe:'#a04a6a'},
+ {g:'m',hair:'#222',robe:'#6a5a2a'},
+ {g:'f',hair:'#C79A3A',robe:'#3a5a8a'}
+];
+/* ===================================================================== */
+const $=s=>document.querySelector(s);
+let sb=window.LYR_SB||null;
+LYR.guard(1).then(a=>{if(a)LYR.bar(a)});
+let PAY_PAUSED=false,RATE=FALLBACK_RATE, M=null, REC=null, lock=false;
+const COLORS={GCash:'#2E96F0',PayPal:'#12358F',MariBank:'#F77A12'};
+let tmr;function toast(m,ok){const t=$('#toast');t.textContent=m;t.className=ok?'ok show':'show';clearTimeout(tmr);tmr=setTimeout(()=>t.className='',3600)}
+const usd=n=>'$'+(+n||0).toFixed(2), php=n=>'₱'+Math.round(n).toLocaleString('en-US');
+const fmtDT=d=>{d=new Date(d);const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())};
+const hesc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* background + click sound (quiet) */
+/* ---------- background ---------- */
+(function(){
+ const bg=$('#bg'),m=$('#moon');
+ for(let i=0;i<80;i++){const s=document.createElement('span'),z=Math.random()*2+1;
+  s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;width:${z}px;height:${z}px;background:${i%3?'#fff':'#CFE0FF'};animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+  bg.insertBefore(s,m);}
+ const fig=c=>{const f=c.g==='f',sk='#F2C9A0',t=c.trim||'#E0B04A',e=c.eye||'#222';
+  return `<svg viewBox="0 -14 40 78" width="44" height="86" style="overflow:visible">`+
+  (f?`<path d="M8 16Q8 2 20 2Q32 2 32 16V38Q32 42 28 40V18H12V40Q8 42 8 38Z" fill="${c.hair}"/>`:'')+
+  `<path d="${f?'M20 27L8 62H32Z':'M12 27H28L32 62H8Z'}" fill="${c.robe}"/>`+
+  `<rect x="${f?15:12}" y="38" width="${f?10:16}" height="3" fill="${t}"/>`+
+  (c.cloud?`<g fill="#D61F26" stroke="#fff" stroke-width=".8"><ellipse cx="15" cy="50" rx="3.2" ry="2.4"/><ellipse cx="25" cy="55" rx="3.2" ry="2.4"/><ellipse cx="16" cy="32" rx="2.6" ry="2"/></g>`:'')+
+  (c.tie?`<path d="M18 28H22L21 40H19Z" fill="#B3171C"/>`:'')+
+  `<rect x="6" y="28" width="6" height="15" rx="3" fill="${c.robe}"/><rect x="28" y="28" width="6" height="15" rx="3" fill="${c.robe}"/>`+
+  `<circle cx="9" cy="44" r="3" fill="${sk}"/><circle cx="31" cy="44" r="3" fill="${sk}"/>`+
+  (c.collar?`<rect x="11" y="23" width="18" height="8" rx="2" fill="${c.robe}"/>`:'')+
+  `<circle cx="20" cy="17" r="10" fill="${sk}"/>`+
+  `<path d="${c.spike?'M9 17Q9 3 20 3Q31 3 31 17L27 9L23 14L20 7L17 14L13 9Z':'M9 17Q9 3 20 3Q31 3 31 17Q26 9 20 11Q14 9 9 17Z'}" fill="${c.hair}"/>`+
+  (c.blind?`<rect x="10" y="14" width="20" height="5" fill="#111"/>`:`<circle cx="16" cy="18" r="1.6" fill="${e}"/><circle cx="24" cy="18" r="1.6" fill="${e}"/>`)+
+  (c.pierce?`<g fill="#777"><circle cx="14" cy="21" r=".9"/><circle cx="26" cy="21" r=".9"/><circle cx="18" cy="22" r=".9"/><circle cx="22" cy="22" r=".9"/></g>`:'')+
+  /* Santa hat */
+  `<path d="M9 8Q9 -8 27 -10L31 8Z" fill="#D61F26"/><rect x="7" y="5" width="26" height="6" rx="3" fill="#fff"/><circle cx="27" cy="-10" r="3.5" fill="#fff"/></svg>`};
+ $('#walkers').innerHTML=WALK.map((c,i)=>{const d=48+(i*7)%34;
+  return `<div class="walker ${i%2?'L':'R'}" style="--d:${d}s;--dl:-${(i*17)%d}s;--x:${5+i*9}%"><span class="nm">${c.n||'&nbsp;'}</span><div class="fig" style="--b:${(.4+(i%4)*.08).toFixed(2)}s">${fig(c)}</div></div>`}).join('');
+ /* Snowfall */
+ for(let i=0;i<70;i++){const f=document.createElement('span'),z=2+Math.random()*4;
+  f.className='flake';f.style.cssText=`left:${Math.random()*100}%;--y:${Math.random()*100}%;width:${z}px;height:${z}px;--t:${6+Math.random()*8}s;--dl:-${Math.random()*12}s;--dx:${Math.random()*80-40}px`;bg.append(f);}
+})();
+(function(){let ac;const SC=[523.25,587.33,659.25,698.46,783.99,880,987.77];
+ addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,a.btn,label');if(!b||b.disabled)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const f=SC[Math.random()*SC.length|0],t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.007,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.09)}catch(x){}},{passive:true,capture:true})})();
+
+if(window.__BLOCK)throw new Error('404');   // private page: stop here, nothing below runs
+/* rate from the shop settings (Staff Panel > Exchange rate) */
+const CFG_READY=(async()=>{try{const ac=new AbortController();setTimeout(()=>ac.abort(),7000);const r=await fetch(SB_URL+'/rest/v1/rpc/get_site_config',{method:'POST',signal:ac.signal,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:'{}'});const j=await r.json();if(+j.rate>0)RATE=+j.rate;if(j.pay){PAY_PAUSED=!!j.pay.paused;['PayPal','GCash','MariBank'].forEach(k=>{if(j.pay[k])Object.keys(j.pay[k]).forEach(f=>{if(j.pay[k][f])PAY_CFG[k][f]=j.pay[k][f]})})}}catch(e){}calc();applyOff()})();
+
+/* ---- step 1 ---- */
+Object.keys(COLORS).forEach(n=>{const b=document.createElement('button');b.type='button';b.className='ch';b.style.setProperty('--c',COLORS[n]);b.innerHTML='<b>'+n+'</b>';
+ b.onclick=()=>{M=n;[...$('#pm').children].forEach(x=>x.classList.toggle('sel',x===b))};$('#pm').append(b)});
+const isOff=n=>PAY_PAUSED||!!(PAY_CFG[n]&&PAY_CFG[n].off);
+function applyOff(){
+ [...$('#pm').children].forEach(b=>{const n=b.firstChild.textContent,off=isOff(n);b.disabled=off;b.classList.toggle('sel',!off&&M===n);
+  const o=b.querySelector('.lk');if(off&&!o)b.insertAdjacentHTML('beforeend','<small class="lk">Not available right now</small>');if(!off&&o)o.remove();if(off&&M===n)M=null});
+ let m=$('#offmsg');if(!m){m=document.createElement('p');m.id='offmsg';m.className='note';m.style.cssText='text-align:center;color:#ff8a7a;font-weight:700;margin:0';$('#go').before(m)}
+ m.textContent=PAY_PAUSED?'Payments are not available right now. Please try again later or contact staff.':'';
+ $('#go').disabled=PAY_PAUSED;
+}
+function calc(){const a=+$('#am').value||0;$('#tot').textContent=usd(a);$('#php').textContent=php(a*RATE);$('#rt').textContent='₱'+RATE+' per $1'}
+$('#am').addEventListener('input',calc);
+const q=new URLSearchParams(location.search);
+if(q.get('name'))$('#nm').value=q.get('name').slice(0,40);
+if(q.get('ref'))$('#rf').value=q.get('ref').slice(0,60);
+if(+q.get('amount')>0){$('#am').value=(+q.get('amount')).toFixed(2);$('#am').readOnly=true;lock=true}
+calc();
+function step(n){['s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n-1);[...$('#stp').children].forEach((x,i)=>x.classList.toggle('on',i===n-1));window.scrollTo({top:0,behavior:'smooth'})}
+function shake(el){el.classList.remove('err');void el.offsetWidth;el.classList.add('err')}
+
+let PID=null,TOK=null;
+$('#go').onclick=async()=>{
+ const a=+$('#am').value;
+ if(!$('#nm').value.trim()){shake($('#nm'));return toast('Please enter your Player Name / IGN.')}
+ if(!(a>0&&a<=5000)){shake($('#am'));return toast('Please enter a valid amount.')}
+ if(!M){shake($('#pm'));return toast('Please choose how you want to pay.')}
+ if(!sb)return toast('Payment is not set up yet. Please contact Ekko.');
+ const b=$('#go');b.disabled=true;
+ try{
+  await CFG_READY;applyOff();
+  if(isOff(M)){toast(PAY_PAUSED?'Payments are not available right now.':M+' payment is not available right now. Please choose another method.');b.disabled=PAY_PAUSED;return}   // make sure the saved GCash / PayPal / MariBank details + QR are loaded first
+  const cf=PAY_CFG[M]||{};
+  if(M==='PayPal'?(!cf.user||/YOUR_/i.test(cf.user)):(!cf.number||/X{4,}/i.test(cf.number)||/YOUR NAME/i.test(cf.name||''))){
+   toast(M+' is not set up yet. Please pick another method or message staff.');b.disabled=false;return}
+  const {data,error}=await sb.rpc('log_payment',{p:{player_name:$('#nm').value.trim(),discord:$('#dc').value.trim(),order_ref:$('#rf').value.trim(),method:M,amount_usd:Math.round(a*100)/100,amount_php:Math.round(a*RATE),rate:RATE}});
+  if(error)throw error;PID=data.id;TOK=data.token;
+  try{localStorage.setItem('lyr-pay',JSON.stringify({id:PID,token:TOK}))}catch(e){}
+  showPay(a);
+ }catch(e){console.warn(e);toast('Could not start the payment. Please try again.')}
+ b.disabled=false;
+};
+const maskNum=n=>{n=String(n||'');return n.length>4?'\u2022'.repeat(n.length-4)+n.slice(-4):n};
+function numTools(num){
+ const cp=$('#numCopy');if(!cp)return;
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(num)}catch(e){const t=document.createElement('textarea');t.value=num;document.body.append(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}toast('Number copied \u2713',true)};
+}
+function showPay(a){
+ const c=PAY_CFG[M],amtP=Math.round(a*RATE);let h='';
+ if(M==='PayPal'){
+  const link='https://www.paypal.me/'+encodeURIComponent(c.user)+'/'+a.toFixed(2)+'USD';
+  h='<div class="big">'+usd(a)+'</div><ol class="steps"><li>Press <b>Open PayPal</b>. The amount is already filled in.</li><li>Finish the payment on PayPal.</li><li>Come back here, paste your PayPal Transaction ID, then press <b>I\'ve paid</b>.</li></ol><a class="btn gold" id="plink" href="'+link+'" target="_blank" rel="noopener">Open PayPal</a><small>On another device? Scan this QR with your phone:</small>'+(c.qr?'<img class="qr" src="'+hesc(c.qr)+'" alt="PayPal QR">':'<img class="qr" id="ppqr" alt="PayPal QR" hidden>');
+ }else{
+  h='<div class="big">'+php(amtP)+'</div><small>Send exactly this amount to:</small><div><b>'+hesc(c.name)+'</b></div><div class="big" id="numv">'+hesc(maskNum(c.number))+'</div><div class="row" style="margin:0"><button class="pill" id="numCopy" type="button">Copy number</button></div>'
+   +'<div class="qrbox">'+(c.qr?'<img class="qr" src="'+hesc(c.qr)+'" alt="'+M+' QR">':'<span>'+M+' QR<br><small>QR not available yet.<br>Use the number above.</small></span>')+'</div>'
+   +'<ol class="steps"><li>Open '+M+' and send <b>'+php(amtP)+'</b> to the account above'+(c.qr?' (or scan the QR)':'')+'.</li><li>Copy the <b>Reference No.</b> from your '+M+' receipt.</li><li>Paste it below, then press <b>I\'ve paid</b>.</li></ol>';
+ }
+ $('#inst').innerHTML='<div class="amt" style="text-align:left"><div><small>Paying via</small><br><b>'+M+'</b></div><div style="text-align:right"><small>Total</small><br><b>'+usd(a)+'</b></div></div>'+h;
+ if(M==='PayPal'&&!c.qr){try{const qr=qrcode(0,'M');qr.addData('https://www.paypal.me/'+encodeURIComponent(c.user)+'/'+a.toFixed(2)+'USD');qr.make();const im=$('#ppqr');im.src=qr.createDataURL(8,2);im.hidden=false}catch(e){}}
+ if(M!=='PayPal')numTools(String(c.number||''));
+ $('#tx').placeholder=M==='PayPal'?'PayPal Transaction ID':M+' Reference No.';
+ step(2);
+}
+$('#back').onclick=()=>step(1);
+
+/* ---- step 3: receipt ---- */
+const RS={success:['PAID · CONFIRMED','#1f7a43'],pending:['AWAITING CONFIRMATION','#b36a00'],failed:['PAYMENT FAILED','#b3261e'],started:['NOT COMPLETED','#666666']};
+function drawReceipt(o){
+ const S=2,W=560,P=32,R=[],add=(t,a,b,h)=>R.push({t,a,b,h});
+ add('title','LYRIUM AQ',0,48);add('sub','PAYMENT RECEIPT',0,30);add('rule','',0,24);
+ [['Receipt no.',o.no],['Date',o.date],['Player / IGN',o.player],['Discord',o.discord],['Order / ticket',o.ref],['Paid via',o.method],['Reference no.',o.txn]].forEach(([k,v])=>{if(v)add('kv',k,v,28)});
+ add('rule','',0,24);add('kv','Amount (USD)',usd(o.usd),28);add('kv','Amount (PHP)',php(o.php),28);add('rule','',0,30);
+ add('stamp',...(RS[o.status]||RS.pending),64);add('foot','Keep this receipt. Send it in your Discord ticket if staff ask for it.',0,44);
+ const H=P*2+R.reduce((a,r)=>a+r.h,0),c=document.createElement('canvas');c.width=W*S;c.height=H*S;
+ const x=c.getContext('2d');x.scale(S,S);x.fillStyle='#f5f2e8';x.fillRect(0,0,W,H);
+ const F="'Courier Prime','Courier New',monospace";let y=P;
+ R.forEach(r=>{const base=y+r.h-10;x.fillStyle='#1b1b1b';
+  if(r.t==='title'){x.font='700 36px '+F;x.textAlign='center';x.fillText(r.a,W/2,base)}
+  else if(r.t==='sub'){x.font='700 17px '+F;x.textAlign='center';x.fillText(r.a,W/2,base)}
+  else if(r.t==='rule'){x.setLineDash([6,5]);x.strokeStyle='#1b1b1b';x.lineWidth=1.2;x.beginPath();x.moveTo(P,y+r.h/2);x.lineTo(W-P,y+r.h/2);x.stroke();x.setLineDash([])}
+  else if(r.t==='kv'){x.font='400 15px '+F;x.textAlign='left';x.fillText(r.a,P,base);x.font='700 16px '+F;x.textAlign='right';let v=String(r.b);while(v.length>4&&x.measureText(v).width>W-2*P-170)v=v.slice(0,-2);if(v!==String(r.b))v+='…';x.fillText(v,W-P,base)}
+  else if(r.t==='stamp'){x.strokeStyle=r.b;x.fillStyle=r.b;x.lineWidth=3;x.beginPath();x.roundRect(P+20,y+6,W-2*P-40,r.h-12,8);x.stroke();x.font='700 21px '+F;x.textAlign='center';x.fillText(r.a,W/2,y+r.h/2+7)}
+  else if(r.t==='foot'){x.fillStyle='#555';x.font='400 13px '+F;x.textAlign='center';x.fillText(r.a,W/2,base)}
+  y+=r.h});
+ return c;
+}
+async function showReceipt(){
+ try{await document.fonts.load('700 16px "Courier Prime"')}catch(e){}
+ const c=drawReceipt(REC);c.className='rcv';$('#rbox').innerHTML='';$('#rbox').append(c);
+ const a=$('#dl');a.href=c.toDataURL('image/png');a.download='Lyrium-Receipt-'+REC.no+'.png';
+}
+$('#paid').onclick=async()=>{
+ const tx=$('#tx').value.trim();
+ if(!tx){shake($('#tx'));return toast('Please enter your '+(M==='PayPal'?'PayPal Transaction ID':M+' Reference No.')+'.')}
+ const b=$('#paid');b.disabled=true;
+ try{
+  const {data,error}=await sb.rpc('confirm_payment',{p_id:PID,p_token:TOK,p_txn:tx});
+  if(error)throw error; if(data!==true)throw new Error('not confirmed');
+  const a=+$('#am').value;
+  REC={no:'LAQ-'+String(PID).padStart(6,'0'),date:fmtDT(new Date()),player:$('#nm').value.trim(),discord:$('#dc').value.trim(),ref:$('#rf').value.trim(),method:M,txn:tx,usd:a,php:Math.round(a*RATE),status:'pending'};
+  $('#sub').textContent='Thank you! Your payment was sent to staff for checking.';
+  step(3);await showReceipt();toast('Payment submitted ✓ Your receipt is ready.',true);
+  const f=document.createElement('a');   // send the receipt automatically after payment
+  setTimeout(()=>{$('#dl').click()},400);
+ }catch(e){console.warn(e);toast('Could not submit. Please try again.')}
+ b.disabled=false;
+};
+$('#chk').onclick=async()=>{
+ try{const {data,error}=await sb.rpc('payment_status',{p_id:PID,p_token:TOK});if(error)throw error;
+  if(data){REC.status=data;await showReceipt();toast(data==='success'?'Payment confirmed ✓ Thank you!':data==='failed'?'Payment marked as failed. Please contact staff.':'Still waiting for staff to check your payment.',data==='success')}
+ }catch(e){toast('Could not check the status yet. Ask staff to confirm in your ticket.')}
+};
+$('#lDis').href=LINKS.discord;$('#lTik').href=LINKS.ticket;
+</script>
+
+</body>
+</html>
