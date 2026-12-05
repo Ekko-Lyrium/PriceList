@@ -1220,6 +1220,11 @@ function updSave(){   // staff buttons: "Save $X USD!" (what that maker's discou
   if(cart.length)el.textContent=money(net(sub,p));
   if(sk)sk.textContent=(cart.length&&p)?'Save $'+(sub.usd*p).toFixed(2)+' USD!':(s.skills||'');
  });
+ const xm=$('#xm');   // green offer badge: "Save $X USD!" for the chosen maker (or the best discount until one is chosen)
+ if(xm&&DISC_ON&&STAFF.some(s=>s.disc)){
+  const bp=discOf()||Math.max(0,...STAFF.map(sd)),rs=_D.reason?' · '+_D.reason:'';
+  xm.textContent=(cart.length&&bp)?OFFER_NAME+': Save $'+(sub.usd*bp).toFixed(2)+' USD!'+rs:OFFER_NAME+': '+PCT+'% OFF'+rs;
+ }
 }
 function renderOv(){
  document.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
