@@ -502,7 +502,7 @@ body.on-cal #vo,body.on-cal [id^="ak"]{display:none!important}
   <div class="sec two">
    <div id="rbox"><h4>References <span style="color:#D61F26">*</span></h4><textarea id="rf" rows="3" placeholder="Describe your idea or paste links. You can also paste an image here (Ctrl+V)."></textarea>
     <div class="rthumbs" id="rthumbs"></div>
-    <div class="pal"><label class="pill" for="rfile" style="cursor:pointer">+ Add images</label><input type="file" id="rfile" accept="image/*" multiple hidden></div>
+    <div class="pal"><label class="pill" for="rfile" style="cursor:pointer">+ Add images</label><input type="file" id="rfile" accept="image/*" multiple hidden><span class="note" style="margin-left:8px">or just paste (Ctrl+V)</span></div>
     <p class="note" style="margin-top:4px"><b>Required:</b> write something or add at least 1 image (max 4). Image links are added to the list when you copy it, and Discord shows them automatically.</p></div>
    <div><h4>Files Provided?</h4>
     <div class="choices c2" id="files">
@@ -1179,7 +1179,12 @@ async function addRefs(files){
  }
 }
 $('#rfile').onchange=e=>{addRefs(e.target.files);e.target.value=''};
-$('#rf').addEventListener('paste',e=>{const f=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(x=>/^image\//.test(x.type));if(f.length){e.preventDefault();addRefs(f)}});
+/* paste an image (Ctrl+V) anywhere while the order window is open */
+document.addEventListener('paste',e=>{
+ if($('#ov').hidden)return;
+ const f=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(x=>/^image\//.test(x.type));
+ if(f.length){e.preventDefault();addRefs(f)}
+});
 
 /* ---- Discord-style fancy letters (Unicode): bold sans + italic sans ---- */
 const fancy=(s,A,a,dg)=>[...s].map(ch=>{const c=ch.codePointAt(0);
